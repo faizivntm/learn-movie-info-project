@@ -1,18 +1,33 @@
-import { createRouter, RouterProvider } from "@tanstack/react-router";
-import { routeTree } from "./routeTree.gen";
+import {
+    createRouter,
+    ErrorComponent,
+    RouterProvider,
+} from '@tanstack/react-router'
+import { routeTree } from './routeTree.gen'
+import { MovieProvider } from './providers/MovieProvider'
 
 const router = createRouter({
-  routeTree,
-});
+    routeTree,
+    defaultErrorComponent: ({ error }) => <ErrorComponent error={error} />,
+    defaultPendingComponent: () => (
+        <div className="flex justify-center items-center h-screen">
+            <h1>Loading data ...</h1>
+        </div>
+    ),
+})
 
-declare module "@tanstack/react-router" {
-  interface Register {
-    router: typeof router;
-  }
+declare module '@tanstack/react-router' {
+    interface Register {
+        router: typeof router
+    }
 }
 
 function App() {
-  return <RouterProvider router={router} />;
+    return (
+        <MovieProvider>
+            <RouterProvider router={router} />
+        </MovieProvider>
+    )
 }
 
-export default App;
+export default App
